@@ -1,0 +1,46 @@
+chauh@granthslappi1:~$ whoami
+chauh
+chauh@granthslappi1:~$ who
+w
+chauh    pts/1        2026-04-24 05:15
+ 05:20:22 up 5 min,  1 user,  load average: 1.75, 0.84, 0.34
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+chauh    pts/1    -                05:15    4:38   0.02s  0.01s -bash
+chauh@granthslappi1:~$ last
+reboot   system boot  6.6.87.2-microso Fri Apr 24 05:15   still running
+reboot   system boot  6.6.87.2-microso Fri Apr 24 05:11   still running
+reboot   system boot  6.6.87.2-microso Fri Apr 24 04:54 - 05:11  (00:16)
+reboot   system boot  6.6.87.2-microso Fri Apr 24 04:53 - 04:54  (00:00)
+
+wtmp begins Fri Apr 24 04:53:45 2026
+chauh@granthslappi1:~$ uname -a
+hostname
+uptime
+Linux granthslappi1 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+granthslappi1
+ 05:20:31 up 5 min,  1 user,  load average: 1.93, 0.89, 0.36
+chauh@granthslappi1:~$ sudo groupadd developers
+sudo groupadd qa
+[sudo] password for chauh:
+Sorry, try again.
+[sudo] password for chauh:
+groupadd: group 'developers' already exists
+groupadd: group 'qa' already exists
+chauh@granthslappi1:~$ cat /etc/group | grep -E 'developers|qa'
+developers:x:1001:
+qa:x:1002:
+chauh@granthslappi1:~$ sudo useradd -m -G developers aman
+sudo useradd -m -G developers ritu
+sudo useradd -m -G qa karan
+chauh@granthslappi1:~$ id aman
+id ritu
+id karan
+uid=1001(aman) gid=1003(aman) groups=1003(aman),1001(developers)
+uid=1002(ritu) gid=1004(ritu) groups=1004(ritu),1001(developers)
+uid=1003(karan) gid=1005(karan) groups=1005(karan),1002(qa)
+chauh@granthslappi1:~$ who | grep ritu
+chauh@granthslappi1:~$ sudo userdel -r ritu
+userdel: ritu mail spool (/var/mail/ritu) not found
+chauh@granthslappi1:~$ id ritu
+id: ‘ritu’: no such user
+chauh@granthslappi1:~$

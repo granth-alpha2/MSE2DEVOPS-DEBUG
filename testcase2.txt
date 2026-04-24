@@ -1,0 +1,17 @@
+chauh@granthslappi1:~$ cd ~
+chauh@granthslappi1:~$ touch index.html
+chauh@granthslappi1:~$ echo "<h1>Hello DevOps</h1>" > index.html
+chauh@granthslappi1:~$ ls -l index.html
+-rwxr-xr-x 1 chauh chauh 22 Apr 24 05:55 index.html
+chauh@granthslappi1:~$ chmod 777 index.html
+chauh@granthslappi1:~$ ls -l index.html
+-rwxrwxrwx 1 chauh chauh 22 Apr 24 05:55 index.html
+chauh@granthslappi1:~$ sudo chown www-data:www-data index.html
+[sudo] password for chauh:
+chauh@granthslappi1:~$ chmod 755 index.html
+chmod: changing permissions of 'index.html': Operation not permitted
+chauh@granthslappi1:~$ sudo chmod 755 index.html
+chauh@granthslappi1:~$ sudo chmod 755 index.html
+ls -l index.html
+-rwxr-xr-x 1 www-data www-data 22 Apr 24 05:55 index.html
+chauh@granthslappi1:~$
